@@ -83,7 +83,7 @@ There are two layers of testing:
 
 ## Loom Walkthrough
 
-[Watch the demo walkthrough here](your_loom_link_here)
+[Watch the demo walkthrough here](https://www.loom.com/share/fdd2fab88b8d432d8d09e10a2281a122)
 
 ## Reflection
 
