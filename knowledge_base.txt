@@ -1,0 +1,20 @@
+Binary Search Strategy
+The most efficient way to find a hidden number in a known range is binary search. Start by guessing the middle value of the range. If the answer is "too high," the secret must be in the lower half, so guess the middle of that lower half next. If the answer is "too low," do the opposite. Each guess cuts the search space in half, so you can find any number from 1 to 100 in at most 7 guesses.
+
+Using Higher and Lower Hints
+When the game tells you "go higher," it means the secret is strictly greater than your last guess, so you can ignore everything from your guess and below. When it says "go lower," the secret is strictly less than your last guess. Always update both an upper bound and a lower bound in your head after every guess, and choose your next number from somewhere between those bounds. Never repeat a guess you already made — it gives you zero new information.
+
+Narrowing Down the Range
+Track the smallest possible value (low bound) and the largest possible value (high bound) the secret could still be. After each "too high," lower your high bound to one less than the guess. After each "too low," raise your low bound to one more than the guess. The midpoint of the current low and high bounds is almost always the smartest next guess, especially early on when the range is wide.
+
+Managing Limited Attempts
+On harder difficulties you have fewer attempts than the theoretical minimum binary search would need, so risk management matters. Avoid wasting guesses on extreme edges of the range — guessing 1 or 500 reveals very little unless you have strong evidence. Stay near the middle of your current bounds and only deviate if you have a specific reason, such as a pattern you've noticed across rounds.
+
+Avoiding Common Mistakes
+A common mistake is jumping wildly between guesses instead of methodically halving the range. Another is forgetting hints from earlier guesses — for example, guessing 30 after the game already told you the secret is higher than 40. Write down or mentally track your bounds. Also resist the urge to guess "lucky numbers"; the game's secret is uniformly random, so 7, 42, and 100 are no more likely than any other value in the range.
+
+Adapting Strategy by Difficulty
+On Easy mode (range 1 to 20) you can win in 4 to 5 guesses with binary search and you have a comfortable margin. On Normal (1 to 100) binary search needs about 7 guesses, which fits the 8-attempt budget. On Hard (1 to 500) you need 9 guesses for pure binary search but only get 5 attempts, so you must take calculated risks — for example, after narrowing to a range of 30 numbers, you may need to guess values you only think are likely rather than the exact midpoint.
+
+Endgame Tactics
+When your remaining range shrinks to 3 or fewer numbers, pick the middle one. If only 2 numbers remain, either is equally likely — there is no clever trick. When down to a single value, that is the answer. Don't burn an attempt on a "test" guess outside your known range; every guess must be a real candidate for the secret.

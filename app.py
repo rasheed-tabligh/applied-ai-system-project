@@ -1,11 +1,16 @@
 import random
 import streamlit as st
+from dotenv import load_dotenv
+
+load_dotenv()
+
 from logic_utils import (
     check_guess,
     get_range_for_difficulty,
     parse_guess,
     update_score,
 )
+from hint_coach import get_hint
 
 st.set_page_config(page_title="Glitchy Guesser", page_icon="🎮")
 
@@ -163,6 +168,29 @@ if submit:
                     f"The secret was {st.session_state.secret}. "
                     f"Score: {st.session_state.score}"
                 )
+
+st.divider()
+
+st.subheader("🤖 Hint Coach")
+st.caption("Ask the AI coach for strategy advice. It won't reveal the secret.")
+
+hint_query = st.text_input(
+    "Ask the hint coach for strategy advice...",
+    key="hint_query_input",
+)
+
+if st.button("Get Hint"):
+    if not hint_query.strip():
+        st.warning("Type a question for the hint coach first.")
+    else:
+        game_context = {
+            "difficulty": difficulty,
+            "attempts_used": st.session_state.attempts,
+            "attempts_remaining": attempt_limit - st.session_state.attempts,
+        }
+        with st.spinner("Coach is thinking..."):
+            response = get_hint(hint_query, game_context)
+        st.info(response)
 
 st.divider()
 st.caption("Built by an AI that claims this code is production-ready.")
